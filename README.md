@@ -271,13 +271,23 @@ The result complements the daily chance of rain value so that the two components
 
 ## 8. Security & API Configuration
 
-The dashboard retrieves data from WeatherAPI, which requires an API key for authentication.
+The dashboard retrieves weather and air quality data from WeatherAPI through a REST API connection configured in Power Query.
 
-For security reasons, API credentials are not displayed in the project documentation or screenshots. The API key visible in the Power Query connection has been hidden before publication.
+For security reasons, the original API credentials have been removed from all public `.pbix` files and replaced with the placeholder:
 
-Users who want to recreate the API connection must obtain their own WeatherAPI key and configure the data source in Power Query.
+`YOUR_API_KEY`
 
-> **Security Note:** Never publish API keys, access tokens, passwords, or other authentication credentials in a public GitHub repository.
+The included Power BI files preserve previously retrieved weather data as historical snapshots, allowing the dashboard, filters, location selection, and theme navigation to be explored without exposing private API credentials.
+
+To refresh the data, users must:
+
+1. Obtain their own API key from WeatherAPI.
+2. Open the `.pbix` file in Power BI Desktop.
+3. Open **Transform data** to access Power Query.
+4. Replace `YOUR_API_KEY` in the city source queries with their own WeatherAPI key.
+5. Apply the changes and refresh the data.
+
+> **Security Note:** The original WeatherAPI key is not included in the public project files.
 
 ## 9. Repository Structure
 
@@ -285,6 +295,12 @@ The repository is organized as follows:
 
 ```text
 power-bi-weather-analytics-dashboard/
+│
+├── power-bi-files/
+│   ├── Weather_Analytics_Dashboard_Public_2026-10-04.pbix
+│   ├── Weather_Analytics_Dashboard_Public_2026-10-08.pbix
+│   ├── Weather_Analytics_Dashboard_Public_2026-10-20.pbix
+│   └── Weather_Analytics_Dashboard_Public_2026-10-31.pbix
 │
 ├── images/
 │   ├── dashboard-arctic-blue.png
@@ -300,3 +316,15 @@ power-bi-weather-analytics-dashboard/
 │
 └── README.md
   
+### Power BI Files
+
+The `power-bi-files` directory contains four public Power BI snapshots refreshed on different dates:
+
+- **October 4, 2026**
+- **October 8, 2026**
+- **October 20, 2026**
+- **October 31, 2026**
+
+Each `.pbix` file preserves the weather and air quality data available at the time of its respective refresh. Together, the snapshots demonstrate the dashboard working with API data retrieved at different points in time.
+
+The `images` directory contains dashboard previews and screenshots used throughout the technical documentation.
