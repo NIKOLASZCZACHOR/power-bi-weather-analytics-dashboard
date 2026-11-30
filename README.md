@@ -315,7 +315,8 @@ power-bi-weather-analytics-dashboard/
 │   └── rain-probability-visual.png
 │
 └── README.md
-  
+  ```
+
 ### Power BI Files
 
 The `power-bi-files` directory contains four public Power BI snapshots refreshed on different dates:
